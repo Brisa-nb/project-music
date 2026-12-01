@@ -1,6 +1,8 @@
 
 <script setup>
 import { useCart } from '../composables/useCart'
+import { useAuth } from '../composables/useAuth'
+import { usePurchases } from '../composables/usePurchases'
 
 const emit = defineEmits(['cerrar'])
 
@@ -11,13 +13,44 @@ const {
   totalPrice
 } = useCart()
 
+const { usuarioActual } = useAuth()
+const { registrarCompra } = usePurchases()
+
 function formatoPrecio(precio) {
   return precio.toLocaleString('es-MX', {
     style: 'currency',
     currency: 'MXN'
   })
 }
+
+function finalizarCompra() {
+  if (!usuarioActual.value) {
+    alert('Debes iniciar sesión para comprar ♡')
+    return
+  }
+
+  if (!cart.value.length) return
+
+  const confirmacion = confirm(
+    `¿Deseas finalizar tu compra por ${formatoPrecio(totalPrice.value)}?`
+  )
+
+  if (!confirmacion) return
+
+  const registrada = registrarCompra(
+    usuarioActual.value,
+    cart.value,
+    totalPrice.value
+  )
+
+  if (registrada) {
+    cart.value = []
+    alert('¡Tu compra se registró correctamente! ♡')
+    emit('cerrar')
+  }
+}
 </script>
+
 
 <template>
   <div class="cart-overlay" @click.self="emit('cerrar')">
@@ -98,6 +131,9 @@ function formatoPrecio(precio) {
           </div>
 
           <p>BRISA.FM · Ediciones seleccionadas ♡</p>
+        <button class="checkout-button" @click="finalizarCompra">
+            Finalizar compra ♡
+          </button>
         </div>
 
       </div>
@@ -293,6 +329,23 @@ function formatoPrecio(precio) {
   background: #bd8eaa;
   color: white;
   cursor: pointer;
+}
+
+.checkout-button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 14px;
+  border: none;
+  border-radius: 25px;
+  background: #a64066;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout-button:hover {
+  background: #80566c;
 }
 
 @media (max-width: 500px) {

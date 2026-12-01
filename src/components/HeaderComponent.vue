@@ -1,16 +1,18 @@
+
 <script setup lang="js">
 import { ref } from 'vue'
 import HelpChat from './HelpChat.vue'
 import { useCart } from '../composables/useCart'
+import { useRouter, useRoute } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
 
-const emit = defineEmits(['abrir-carrito'])
+const emit = defineEmits(['abrir-carrito', 'abrir-sorpresa'])
 
+const router = useRouter()
+const route = useRoute()
+
+const { estaAutenticado } = useAuth()
 const { totalItems } = useCart()
-
-const abrirCarrito = () => {
-  menuAbierto.value = false
-  emit('abrir-carrito')
-}
 
 defineProps({
   artists: {
@@ -21,6 +23,11 @@ defineProps({
 
 const menuAbierto = ref(false)
 const ayudaAbierta = ref(false)
+
+const abrirCarrito = () => {
+  menuAbierto.value = false
+  emit('abrir-carrito')
+}
 
 const irSeccion = (id) => {
   menuAbierto.value = false
@@ -44,15 +51,22 @@ const irArtista = (id) => {
 
 const irInicio = () => {
   menuAbierto.value = false
-
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth'
-  })
+  router.push('/')
 }
 
-const irSorpresa = () => {
-  irSeccion('pista-oculta')
+const irEventos = () => {
+  menuAbierto.value = false
+  router.push('/eventos')
+}
+
+const irTienda = () => {
+  menuAbierto.value = false
+  router.push('/tienda')
+}
+
+const abrirSorpresa = () => {
+  menuAbierto.value = false
+  emit('abrir-sorpresa')
 }
 
 const abrirAyuda = () => {
@@ -62,7 +76,11 @@ const abrirAyuda = () => {
 </script>
 
 <template>
-  <header class="header" id="inicio">
+    <header
+        class="header"
+        :class="{ 'header-home': route.path === '/' }"
+        id="inicio"
+      >
     <nav class="navbar">
 
       <button class="logo" @click="irInicio">
@@ -102,32 +120,42 @@ const abrirAyuda = () => {
           </div>
         </div>
 
-        <button @click="irSeccion('eventos')">Eventos</button>
-        <button @click="irSeccion('tienda')">Tienda</button>
-        <button class="cart-link" @click="abrirCarrito">
-         🛒 ({{ totalItems }})
-        </button>
+        <button @click="irEventos">Eventos</button>
+
+        <button @click="irTienda">Tienda</button>
+
         <button @click="abrirAyuda">Ayuda</button>
 
-        <button class="registro" @click="irSeccion('registro')">
+        <button
+          v-if="estaAutenticado"
+          class="cart-link"
+          @click="abrirCarrito"
+        >
+          🛒 ({{ totalItems }})
+        </button>
+
+        <button
+          class="registro"
+          @click="router.push(estaAutenticado ? '/cuenta' : '/registro')"
+        >
           ♡ Mi cuenta
         </button>
 
-            <button
-      class="mystery-link"
-      @click="irSorpresa"
-      title="Pista sorpresa"
-    >
-      <img
-        src="/images/logo-sorpresa_sinfondo.png"
-        alt="Caja sorpresa musical"
-        class="surprise-icon"
-      />
-    </button>
+        <button
+          class="mystery-link"
+          @click="abrirSorpresa"
+          title="Pista sorpresa"
+        >
+          <img
+            src="/images/logo-sorpresa_sinfondo.png"
+            alt="Caja sorpresa musical"
+            class="surprise-icon"
+          />
+        </button>
       </div>
     </nav>
 
-    <div class="hero-content">
+    <div v-if="route.path === '/'" class="hero-content">
       <p class="edition">
         BRISA.FM · EDICIÓN 01 · SEPTIEMBRE 2026
       </p>
@@ -163,14 +191,19 @@ const abrirAyuda = () => {
   />
 </template>
 
+
 <style scoped>
 .header {
-  min-height: 100vh;
+  min-height: 70px;
   background:
     radial-gradient(circle at 20% 20%, #ffd6e5 0%, transparent 30%),
     radial-gradient(circle at 80% 40%, #f3a9c2 0%, transparent 25%),
     linear-gradient(135deg, #fff9fb, #f9edf1);
   color: #2b1d24;
+}
+
+.header-home {
+  min-height: 100vh;
 }
 
 .navbar {

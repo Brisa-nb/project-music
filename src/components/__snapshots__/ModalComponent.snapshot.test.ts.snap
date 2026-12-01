@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`ModalComponent - Snapshot > debe conservar la estructura del modal abierto 1`] = `
+"<teleport-stub data-v-b10c9224="" to="body">
+  <div data-v-b10c9224="" class="modal-overlay">
+    <div data-v-b10c9224="" class="modal-content" role="dialog" aria-modal="true"><button data-v-b10c9224="" class="modal-close" aria-label="Cerrar ventana"> ✕ </button>Contenido de prueba</div>
+  </div>
+</teleport-stub>"
+`;

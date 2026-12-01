@@ -1,5 +1,7 @@
 
 <script setup>
+import { useRouter } from 'vue-router'
+import { useAuth } from '../composables/useAuth'
 import { ref, computed } from 'vue'
 import ProductCard from './ProductCard.vue'
 import ProductDetail from './ProductDetail.vue'
@@ -15,6 +17,9 @@ const props = defineProps({
     required: true
   }
 })
+
+const router = useRouter()
+const { estaAutenticado } = useAuth()
 
 const selectedArtist = ref(1)
 const selectedProduct = ref(null)
@@ -44,6 +49,12 @@ function closeDetail() {
 }
 
 function handleAddToCart(item) {
+  if (!estaAutenticado.value) {
+    alert('Debes iniciar sesión para agregar productos al carrito ♡')
+    router.push('/login')
+    return
+  }
+
   addToCart(item)
 
   alert(`${item.product.name} se agregó al carrito ♡`)

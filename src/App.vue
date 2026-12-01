@@ -3,15 +3,15 @@ import { ref } from 'vue'
 
 import FooterComponent from './components/FooterComponent.vue'
 import HeaderComponent from './components/HeaderComponent.vue'
-import MainComponent from './components/MainComponent.vue'
-import SurpriseTrack from './components/SurpriseTrack.vue'
-import EventsView from './views/EventsView.vue'
-import ShopView from './views/ShopView.vue'
 import CartComponent from './components/CartComponent.vue'
+import ModalComponent from './components/ModalComponent.vue'
+import SurpriseTrack from './components/SurpriseTrack.vue'
+
 
 const carritoAbierto = ref(false)
+const sorpresaAbierta = ref(false)
 
-const artists =[
+const artists = [
   {
   id: 1,
   name: "Kali Uchis",
@@ -173,6 +173,7 @@ const artists =[
     <HeaderComponent
       :artists="artists"
       @abrir-carrito="carritoAbierto = true"
+      @abrir-sorpresa="sorpresaAbierta = true"
     />
 
     <CartComponent
@@ -180,10 +181,17 @@ const artists =[
       @cerrar="carritoAbierto = false"
     />
 
-    <MainComponent :artists="artists" />
-    <SurpriseTrack />
-    <EventsView />
-    <ShopView :artists="artists" />
+    <ModalComponent
+      :visible="sorpresaAbierta"
+      @cerrar="sorpresaAbierta = false"
+    >
+      <SurpriseTrack />
+    </ModalComponent>
+
+    <RouterView v-slot="{ Component }">
+      <component :is="Component" :artists="artists" />
+    </RouterView>
+
     <FooterComponent />
   </div>
 </template>
