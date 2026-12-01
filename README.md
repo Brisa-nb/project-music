@@ -1,42 +1,78 @@
-# project-music
 
-This template should help get you started developing with Vue 3 in Vite.
+# BRISA.FM 🎵
 
-## Recommended IDE Setup
+BRISA.FM es una plataforma web enfocada en música, artistas y entretenimiento. Permite explorar contenido, consultar eventos musicales y adquirir productos relacionados con distintos artistas.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## ✨ Funcionalidades
 
-## Recommended Browser Setup
+- **Inicio:** presentación de la plataforma y contenido destacado.
+- **Eventos:** consulta de eventos musicales mediante tarjetas y calendario.
+- **Filtros:** búsqueda de eventos por categoría, importancia y fechas.
+- **Tienda:** catálogo de productos organizados por artista.
+- **Carrito de compras:** agregar, eliminar y modificar cantidades de productos.
+- **Registro e inicio de sesión:** creación de cuentas y autenticación de usuarios.
+- **Roles:** acceso diferenciado para usuarios y administradores.
+- **Administración de eventos:** creación, edición y eliminación de eventos.
+- **Asistencia:** registro y cancelación de asistencia a eventos.
+- **Cuenta:** consulta del perfil y del historial de compras.
+- **HelpChat:** asistente de ayuda integrado en la plataforma.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## 🛠️ Tecnologías utilizadas
 
-## Type Support for `.vue` Imports in TS
+- Vue 3
+- JavaScript
+- TypeScript
+- Vite
+- Vue Router
+- FullCalendar
+- Vitest
+- HTML y CSS
+- LocalStorage
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## 🚀 Instalación
 
-## Customize configuration
+Clonar el repositorio:
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+```bash
+git clone https://github.com/Brisa-nb/project-music.git
+```
 
-## Project Setup
+Entrar a la carpeta:
 
-```sh
+```bash
+cd project-music
+```
+
+Instalar dependencias:
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Ejecutar el servidor de desarrollo:
 
-```sh
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## 🧪 Pruebas
 
-```sh
+Ejecutar las pruebas unitarias:
+
+```bash
+npm run test:unit
+```
+
+Verificar la compilación de producción:
+
+```bash
 npm run build
 ```
+
+## 👩‍💻 Autora
+
+Proyecto académico desarrollado por Brisa Narvaez.
+
+## 📌 Repositorio
+
+https://github.com/Brisa-nb/project-music
