@@ -1,6 +1,8 @@
 
 import { ref, computed } from 'vue'
 
+const CORREO_ADMIN = 'admin@brisafm.com'
+
 // Recuperar usuarios guardados
 function cargarUsuarios() {
   try {
@@ -22,8 +24,16 @@ function cargarSesion() {
 const usuarios = ref(cargarUsuarios())
 const usuarioActual = ref(cargarSesion())
 
+function obtenerRol(correo) {
+  return correo === CORREO_ADMIN ? 'admin' : 'usuario'
+}
+
 export function useAuth() {
   const estaAutenticado = computed(() => !!usuarioActual.value)
+
+  const esAdmin = computed(
+    () => usuarioActual.value?.rol === 'admin'
+  )
 
   const registrar = (
     nombre,
@@ -64,7 +74,8 @@ export function useAuth() {
       correo: correoNormalizado,
       telefono: telefono.trim(),
       fechaNacimiento,
-      password
+      password,
+      rol: obtenerRol(correoNormalizado)
     }
 
     usuarios.value.push(nuevoUsuario)
@@ -76,7 +87,8 @@ export function useAuth() {
 
     usuarioActual.value = {
       nombre: nuevoUsuario.nombre,
-      correo: nuevoUsuario.correo
+      correo: nuevoUsuario.correo,
+      rol: nuevoUsuario.rol
     }
 
     localStorage.setItem(
@@ -106,9 +118,12 @@ export function useAuth() {
       }
     }
 
+    const rol = obtenerRol(usuario.correo)
+
     usuarioActual.value = {
       nombre: usuario.nombre,
-      correo: usuario.correo
+      correo: usuario.correo,
+      rol
     }
 
     localStorage.setItem(
@@ -130,6 +145,7 @@ export function useAuth() {
   return {
     usuarioActual,
     estaAutenticado,
+    esAdmin,
     registrar,
     iniciarSesion,
     cerrarSesion

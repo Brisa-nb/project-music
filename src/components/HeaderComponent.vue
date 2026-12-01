@@ -11,7 +11,7 @@ const emit = defineEmits(['abrir-carrito', 'abrir-sorpresa'])
 const router = useRouter()
 const route = useRoute()
 
-const { estaAutenticado } = useAuth()
+const { estaAutenticado, esAdmin } = useAuth()
 const { totalItems } = useCart()
 
 defineProps({
@@ -62,6 +62,11 @@ const irEventos = () => {
 const irTienda = () => {
   menuAbierto.value = false
   router.push('/tienda')
+}
+
+const irAdministracion = () => {
+  menuAbierto.value = false
+  router.push('/admin/eventos')
 }
 
 const abrirSorpresa = () => {
@@ -124,15 +129,23 @@ const abrirAyuda = () => {
 
         <button @click="irTienda">Tienda</button>
 
-        <button @click="abrirAyuda">Ayuda</button>
+          <button @click="abrirAyuda">Ayuda</button>
 
-        <button
-          v-if="estaAutenticado"
-          class="cart-link"
-          @click="abrirCarrito"
-        >
-          🛒 ({{ totalItems }})
-        </button>
+          <button
+            v-if="estaAutenticado"
+            class="cart-link"
+            @click="abrirCarrito"
+          >
+            🛒 ({{ totalItems }})
+          </button>
+
+           <button
+            v-if="esAdmin"
+            class="admin-link"
+            @click="irAdministracion"
+          >
+            ⚙ Administración
+          </button>
 
         <button
           class="registro"
@@ -535,6 +548,20 @@ h1 span {
 .nav-links .cart-link:hover {
   background: #ffd6e5;
   color: #a64066;
+}
+
+.nav-links .admin-link {
+  padding: 10px 14px;
+  border: 1px solid #a64066;
+  border-radius: 20px;
+  color: #a64066;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-links .admin-link:hover {
+  background: #a64066;
+  color: white;
 }
 
 
